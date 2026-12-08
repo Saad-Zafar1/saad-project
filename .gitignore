@@ -1,0 +1,9 @@
+core/campusbook
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db

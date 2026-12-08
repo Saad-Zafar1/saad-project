@@ -1,0 +1,14 @@
+name: CampusBook core
+on: [push, pull_request]
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test the OS core
+        run: make -C core test
+      - name: Compare 500 concurrent requests
+        run: |
+          core/campusbook --race unsafe | grep 'duplicate_grants=480 '
+          core/campusbook --race safe | grep 'duplicate_grants=0 '

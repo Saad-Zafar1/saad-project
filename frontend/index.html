@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151b31">
+  <title>CampusBook</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#resources" class="brand"><span aria-hidden="true" class="mark">▤</span> CampusBook</a>
+      <nav aria-label="Main navigation" hidden>
+        <a href="#resources" data-view="resources">Resources</a>
+        <a href="#bookings" data-view="bookings">My bookings</a>
+        <a href="#notices" data-view="notices">Notices</a>
+        <a href="#admin" data-view="admin" hidden>Admin</a>
+      </nav>
+      <button type="button" id="logout" hidden>Sign out</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><p role="status">Loading CampusBook…</p></main>
+</body>
+</html>

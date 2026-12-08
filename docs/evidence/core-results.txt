@@ -1,0 +1,17 @@
+Linux 6.12.67-0-lts x86_64
+g++ (Alpine 14.2.0) 14.2.0
+make: Entering directory '/root/CampusBook/core'
+c++  -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -pthread main.cpp booking.cpp demo.cpp daemon.cpp  -o campusbook
+sh test.sh
+INVALID
+mode=unsafe requests=40 slots=20 granted=40 busy=0 occupied=20 duplicate_grants=20 elapsed_ms=3
+mode=safe requests=40 slots=20 granted=20 busy=20 occupied=20 duplicate_grants=0 elapsed_ms=2
+students=4 notices=11
+make: Leaving directory '/root/CampusBook/core'
+OK
+GRANTED
+BUSY
+UNSAFE
+GRANTED
+mode=unsafe requests=500 slots=20 granted=500 busy=0 occupied=20 duplicate_grants=480 elapsed_ms=71
+mode=safe requests=500 slots=20 granted=20 busy=480 occupied=20 duplicate_grants=0 elapsed_ms=47

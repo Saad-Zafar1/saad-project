@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: campusbook
+      POSTGRES_USER: campusbook
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-campusbook-db}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campusbook -d campusbook"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  core:
+    build: ./core
+    healthcheck:
+      test: ["CMD", "test", "-S", "/run/campusbook/booking.sock"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - booking-socket:/run/campusbook
+      - action-logs:/var/log/campusbook
+    pids_limit: 640
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:-local-campusbook-db}
+      STUDENT_PASSWORD: ${STUDENT_PASSWORD:-LocalStudent!42}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-LocalAdmin!42}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      CORE_SOCKET: /run/campusbook/booking.sock
+    depends_on:
+      db:
+        condition: service_healthy
+      core:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - booking-socket:/run/campusbook:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=4)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
+  booking-socket:
+  action-logs:
